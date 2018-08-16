@@ -53,7 +53,16 @@ Our main concern with the testing process will be in finding defects rather than
 * Blog
     * The content displays correctly
     * There is a correct mapping in the posts to the content of the pages
+    * Posts are correctly associated with their tags.
 
 # Types of Testing 
 
 For both the Admin Client and the Blog, integration and system testing can be done. We can have a top down or feature based approach because the system is already available. For now we'll start with blackbox testing focusing on the features mentioned before (Headless and E2E are examples of blackbox testing). 
+
+# Preliminary Testing Done
+
+1. The first tests that were done were related to the editing and publishing permissions given specific user roles. At we found a problem when creating users, where the user couldn't log in successfully (after a fresh install we couldn't reproduce the issue). After the initial problem, each role seemed to have the corresponding restrictions restrictions; contributors couldn't publish posts but only make them, authors could create and publish their own posts, and the editors could create, publish and edit all available posts or pages.
+
+2. Some mock posts were made in order to test the different varieties of content available in the editor. Images, markdown, html were tested with simple inputs (simple title elements and lists). 
+
+Further exploratory tests to be made involve the changes in the settings section and verifying the behavior for different pages with different urls, and checking the behavior of the tags
