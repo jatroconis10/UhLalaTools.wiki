@@ -1,0 +1,2 @@
+# GnuCash, Exploratory tests
+## Description
