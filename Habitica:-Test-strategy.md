@@ -1,0 +1,2 @@
+# App Description
+Habitica is an open surce habit building program, which encourages people to live their life as an rpg game. By winning or losing experience with every daily activity (habit) they perfom, the users can customized their avatar as they level up with each successfull activiy.
