@@ -1,6 +1,19 @@
 # App Description
 Habitica is an open source habit building program, which encourages people to live their life as an rpg game. By winning or losing experience with every daily activity (habit) they perfom, the users can customized their avatar as they level up with each successfull activiy.
 
+# Architecture
+The app has an ApiService which gets, updates and posts all the information related to the user's account and the user's avatar. To do this the project uses Flowable Rx, that implements the Reactive-streams pattern for each service. Furthermore the app has a verifier to check if the user has purchased the app or if he is a free user.
+
+The app main class is developed on kotlin, and it's target SDK version is 28, which corresponds to Android Pie.
+
+In addition, the app currently hava 5 test files that work on the api:
+* BaseAPITests
+* SocialAPITests
+* TagAPITests
+* TaskAPITests
+* UserAPITests
+These tests are made with Rx (ReactiveX) observers.
+
 # Exploratory tests
 For this task I downloaded the app in order to explore the different features the app offers.
 
