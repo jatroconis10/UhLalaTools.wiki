@@ -2,6 +2,7 @@
 ## Description
 From the official GitHub repository of the [GnuCash Android](https://github.com/codinguser/gnucash-android) application, we can see that this software is described the following way:
 > GnuCash Android is a companion expense-tracker application for GnuCash (desktop) designed for Android. It allows you to record transactions on-the-go and later import the data into GnuCash for the desktop.
+
 ## Exploratory tests
 The exploratory started by looking at every navigation tab available in the application. In each one of the navigation tabs, the application was explored with the goal of identifying the different features exposed in the respective navigation tab. We will now list the navigation tabs explored and the features found in them:
 ### Recent tab, All and Favorites navigation tabs:
