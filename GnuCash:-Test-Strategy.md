@@ -2,6 +2,30 @@
 ## Description
 From the official GitHub repository of the [GnuCash Android](https://github.com/codinguser/gnucash-android) application, we can see that this software is described the following way:
 > GnuCash Android is a companion expense-tracker application for GnuCash (desktop) designed for Android. It allows you to record transactions on-the-go and later import the data into GnuCash for the desktop.
+Some of the, perhaps relevant, technical aspects of the application are the following:
+* It requires the following Android permissions:
+    * android.permission.VIBRATE: To let the device vibrate with notifications.
+    * android.permission.WAKE_LOCK.
+    * android.permission.RECEIVE_BOOT_COMPLETED: To schedule repeating transactions when device is rebooted.
+    * android.permission.INTERNET: To export and backup to 3rd party hosting services.
+    * android.permission.ACCESS_NETWORK_STATE: To check for connectivity.
+* It has 13 different Android activities.
+* It has 2 different Android services.
+* It has one Android provider.
+* Its minimum SDK version is 19, which corresponds to Android Kit-Kat.
+* Its target SDK version is 27, which corresponds to Android Oreo.
+* It has localization options for 35 different languages or regions, but not every string has its translation.
+* It uses SQLite as its main data storage option.
+
+By meddling in the source code, apparently the codebase is divided by different modules by concern. The separation by concerns is as follows:
+* Database modules.
+* Modules to export information to different formats.
+* Modules to import information in different formats.
+* Data models.
+* Receivers.
+* Services.
+* User Interface controllers.
+* Utilities.
 
 ## Exploratory tests
 The exploratory started by looking at every navigation tab available in the application. In each one of the navigation tabs, the application was explored with the goal of identifying the different features exposed in the respective navigation tab. We will now list the navigation tabs explored and the features found in them:
@@ -25,7 +49,7 @@ The features found on these three navigation tab were:
         * Programming (Optional, lets the user configure the automatic creation of the transaction given a time interval, which can be hourly, daily, weekly, monthly and yearly).
 
     * **Toggle favorite:** Allows the user to mark or unmark, appropriately, an account as favorite.
-    * **Edit account:** Takes the user to the account creation form, to edit the current account basic information. The following fields can not be edited: Currency, Parent account and Default transfer account.
+    * **Edit account:** Takes the user to the account creation form, to edit the current account basic information. The following fields cannot be edited: Currency, Parent account and Default transfer account.
     * **Delete account:**
 
 2. **Add a new account:** With this feature a new account can be created by providing the following account information:
