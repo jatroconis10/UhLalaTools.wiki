@@ -27,6 +27,18 @@ By meddling in the source code, apparently the codebase is divided by different 
 * User Interface controllers.
 * Utilities.
 
+Currently, the application apparently has tests to each one of its modules, but the coverage of these was not checked yet.
+
+Given the goal and functionality of this application, the context of its execution will likely be the following:
+* Used by people or organization that have to manage different currency accounts.
+* Used in both a connectivity limited and not limited environment.
+
+## Test execution context
+The tests fo this application will be performed by the UhLalaSeñorFrances Team using the resources currently available to them. These resources include 3 different Ubuntu virtual machines, some AWS services with a limited ammount of credits and less than a semester worth of time.
+
+### Types and levels of testing
+We will use different types of testing with this app, beginning with E2E testing.
+
 ## Exploratory tests
 The exploratory started by looking at every navigation tab available in the application. In each one of the navigation tabs, the application was explored with the goal of identifying the different features exposed in the respective navigation tab. We will now list the navigation tabs explored and the features found in them:
 ### Recent tab, All and Favorites navigation tabs:
