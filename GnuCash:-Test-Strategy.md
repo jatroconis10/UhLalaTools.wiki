@@ -34,13 +34,15 @@ Given the goal and functionality of this application, the context of its executi
 * Used in both a connectivity limited and not limited environment.
 
 ## Test execution context
-The tests fo this application will be performed by the UhLalaSeñorFrances Team using the resources currently available to them. These resources include 3 different Ubuntu virtual machines, some AWS services with a limited ammount of credits and less than a semester worth of time.
+The tests for this application will be performed by the UhLalaSeñorFrances Team using the resources currently available to them. These resources include 3 different Ubuntu virtual machines, some AWS services with a limited amount of credits and less than a semester worth of time.
+
+We decided to use a maximum of $10 USD of credits to use de AWS services. We also have available each week 12 man-hours to do the testing, but we must discount the time required to each weekly workshop and to develop the testing automation tool, giving us approximately 4 man-hours each week.
 
 ### Types and levels of testing
 We will use different types of testing with this app, beginning with E2E testing.
 
 ## Exploratory tests
-The exploratory started by looking at every navigation tab available in the application. In each one of the navigation tabs, the application was explored with the goal of identifying the different features exposed in the respective navigation tab. We will now list the navigation tabs explored and the features found in them:
+The exploratory tests started by looking at every navigation tab available in the application. In each one of the navigation tabs, the application was explored with the goal of identifying the different features exposed in the respective navigation tab. We will now list the navigation tabs explored and the features found in them:
 ### Recent tab, All and Favorites navigation tabs:
 The features found on these three navigation tab were:
 1. **Explore the list of accounts:** This feature shows a list of the accounts found in the application, each with its most relevant information. In the Recent navigation tab, the user can find the accounts in which a transaction was recently performed. In the next navigation tab, the All tab, the user can find all the accounts in the application. Finally, in the Favorites tab, the user can find all the accounts marked as favorites.
@@ -62,7 +64,7 @@ The features found on these three navigation tab were:
 
     * **Toggle favorite:** Allows the user to mark or unmark, appropriately, an account as favorite.
     * **Edit account:** Takes the user to the account creation form, to edit the current account basic information. The following fields cannot be edited: Currency, Parent account and Default transfer account.
-    * **Delete account:**
+    * **Delete account:** Deletes de current account.
 
 2. **Add a new account:** With this feature a new account can be created by providing the following account information:
    * Name (Required, text input).
