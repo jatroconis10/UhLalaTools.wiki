@@ -11,4 +11,4 @@ We had way too may doubts to define a concrete architecture to our project appli
 
 We also decided that the language in which we will code our tool will be JavaScript, since is a language in which, as we expressed before, we all have some experience. We also decided to have a multi-layered architecture, to separate the concerns of processing the business logic and rendering the GUI.
 # Week 2
-We struggled for the majority of the week with the End-to-End Testing Workshop. 
+We struggled for the majority of the week with the End-to-End Testing Workshop. We also used a little bit of time to polish the exploratory tests of the three applications picked.
