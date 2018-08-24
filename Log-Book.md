@@ -21,5 +21,12 @@ Then, we agreed that the first functionality of our tool would be to automate th
 * Webdriver.io: Not our favorite, but nevertheless we decided to go with this one.
 * Nightwatch: The syntaxis was so different and annoying to use that we discarded this option.
 
-We imagined a web application in which a user can go in, register an application and generate different kinds of tests for it, beginning with E2E tests. Then we worked in the different parts of our web app. Carlos Agudelo developed the front end using Angular.io, José Silva developed REST services to handle the request of tests generation, while Javier Troconis worked on how to translate the user input to the syntaxis used by Webdriver.io
+We imagined a web application in which a user can go in, register an application and generate different kinds of tests for it, beginning with E2E tests. Then we worked in the different parts of our web app. Carlos Agudelo developed the front end using Angular.io, José Silva developed REST services to handle the request of tests generation, while Javier Troconis worked on how to translate the user input to the syntaxis used by Webdriver.io.
+
+There were doubts about what would be the output of our tool. We thought that we could execute the tests in a remote server and return the report to the user, but we identified a few problems with this approach:
+* It doesn't let the user run tests against a web application running on its own machine.
+* It would consume the few machine resources that we have available.
+* It would probably be hard as F.
+
+Consequently, we decided that for now the output of our tool would be a Webdriver.io script that the user can execute to get its own results.
 
