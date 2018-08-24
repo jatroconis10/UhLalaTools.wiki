@@ -17,4 +17,8 @@ Given that we only had studied about End-to-End tests, we tried to think of a wa
 
 Then, we agreed that the first functionality of our tool would be to automate the creation of End-to-End test after reciving some information from the user. Given that we had to pick some E2E tool as the backbone of our tool we analyzed the different posibilities:
 * Cypress: It was our favorite tool, unfortunately given that it is its own standalone application, we believe that trying to integrate with it would be a challenge not worth the effort.
+* Protractor: This was probably our second favorite tool. The problem was that it only works with Angular applications, and the web application that we choosed is not one.
+* Webdriver.io: Not our favorite, but nevertheless we decided to go with this one.
+* Nightwatch: The sintaxis was so different and annoying to use that we discarded this option.
+
 
