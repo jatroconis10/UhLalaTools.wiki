@@ -13,12 +13,13 @@ We also decided that the language in which we will code our tool will be JavaScr
 # Week 2
 We struggled for the majority of the week with the End-to-End Testing Workshop. We also used a little bit of time to polish the exploratory tests of the three applications picked. But finally, we decided to work on the project, despite having yet a lot of doubts about the desired functionality of the tool.
 
-Given that we only had studied about End-to-End tests, we tried to think of a way to automate these kind of tests. After analyzing the different tools used in the workshop (Cypress, Protractor, Webdriver.io and Nightwatch) we identified that all these tools functioned in a similar way: Identify HTML elements by some mean in a given web page, interact with them in a secuential way and make assertions about the state of the web page after or during the interaction.
+Given that we only had studied about End-to-End tests, we tried to think of a way to automate these kinds of tests. After analyzing the different tools used in the workshop (Cypress, Protractor, Webdriver.io and Nightwatch) we identified that all these tools functioned in a similar way: Identify HTML elements by some mean in a given web page, interact with them in a sequential way and make assertions about the state of the web page after or during the interaction.
 
-Then, we agreed that the first functionality of our tool would be to automate the creation of End-to-End test after reciving some information from the user. Given that we had to pick some E2E tool as the backbone of our tool we analyzed the different posibilities:
+Then, we agreed that the first functionality of our tool would be to automate the creation of End-to-End test after receiving some information from the user. Given that we had to pick some E2E tool as the backbone of our tool we analyzed the different possibilities:
 * Cypress: It was our favorite tool, unfortunately given that it is its own standalone application, we believe that trying to integrate with it would be a challenge not worth the effort.
-* Protractor: This was probably our second favorite tool. The problem was that it only works with Angular applications, and the web application that we choosed is not one.
+* Protractor: This was probably our second favorite tool. The problem was that it only works with Angular applications, and the web application that we chose is not one.
 * Webdriver.io: Not our favorite, but nevertheless we decided to go with this one.
-* Nightwatch: The sintaxis was so different and annoying to use that we discarded this option.
+* Nightwatch: The syntaxis was so different and annoying to use that we discarded this option.
 
+We imagined a web application in which a user can go in, register an application and generate different kinds of tests for it, beginning with E2E tests. Then we worked in the different parts of our web app. Carlos Agudelo developed the front end using Angular.io, José Silva developed REST services to handle the request of tests generation, while Javier Troconis worked on how to translate the user input to the syntaxis used by Webdriver.io
 
