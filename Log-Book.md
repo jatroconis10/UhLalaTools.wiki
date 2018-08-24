@@ -13,4 +13,8 @@ We also decided that the language in which we will code our tool will be JavaScr
 # Week 2
 We struggled for the majority of the week with the End-to-End Testing Workshop. We also used a little bit of time to polish the exploratory tests of the three applications picked. But finally, we decided to work on the project, despite having yet a lot of doubts about the desired functionality of the tool.
 
-Given that we only had studied about End-to-End tests, we tried to think of a way to automate these kind of tests. After analyzing the different tools used in the workshop (Cypress, Protractor, Webdriver.io and Nightwatch) we identified that all these tools functioned in a similar way: Identify HTML elements by some mean in a given web page, interact with them in a secuential way and make assertions about the state of the web page after, or during, the interaction.
+Given that we only had studied about End-to-End tests, we tried to think of a way to automate these kind of tests. After analyzing the different tools used in the workshop (Cypress, Protractor, Webdriver.io and Nightwatch) we identified that all these tools functioned in a similar way: Identify HTML elements by some mean in a given web page, interact with them in a secuential way and make assertions about the state of the web page after or during the interaction.
+
+Then, we agreed that the first functionality of our tool would be to automate the creation of End-to-End test after reciving some information from the user. Given that we had to pick some E2E tool as the backbone of our tool we analyzed the different posibilities:
+* Cypress: It was our favorite tool, unfortunately given that it is its own standalone application, we believe that trying to integrate with it would be a challenge not worth the effort.
+
