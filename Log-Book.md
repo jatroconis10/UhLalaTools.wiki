@@ -30,3 +30,4 @@ There were doubts about what would be the output of our tool. We thought that we
 
 Consequently, we decided that for now the output of our tool would be a Webdriver.io script that the user can execute to get its own results.
 
+In order to get the services up, quickly we opted for using mongoose and mongoDB to hold the test information exposed in the API. This way we could easily access it for future use. The first module to be added was the e2e which essentially has methods to transform the test saved into an executable webdriver script. 
