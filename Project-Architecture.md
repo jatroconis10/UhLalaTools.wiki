@@ -22,8 +22,8 @@ During the first iteration of the project, the presentation layer was developed 
 # Logic Layer
 For this layer we opted for a module-based approach. We don't know beforehand the exact specification for each testing module; because we are not sure what will be the required inputs and outputs, flexibility to add more modules is necessary. Each module will need to define the inputs it needs and the outputs it produces and pass them to the presentation layer. Each module will correspond to a different test type, which perhaps will also expose different submodules. For now the existing modules are the following:
 
-* Application management
-* E2E testing
+* Application management: Performs the general management of the applications you want to test in your framework. You can create tests for each app
+* E2E testing: It allows to create E2E scripts in a simplified manner, eventually it should allow to run the generated scripts.
 
 # Technologies to be used
 For now, we have decided to use JavaScript for the presentation layer. This is because the team has experience using it (in particular, the framework Angular.io). The technologies for the logic layer are still to be decided, given that we need more information to take the decision of what sort of requirements this layer has. For the logic layer, nodeJS was decided to be used. In order to keep the codebase unified in javascript and because the tools used for E2E tests were based on it too it made sense to take this decision. The logic layers persists in a MongoDB instance (for now local) which gives us flexibility to evolve the schemas as we keep adding components through the iterations.
