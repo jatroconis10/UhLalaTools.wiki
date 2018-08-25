@@ -14,8 +14,7 @@ This layer is in charge of showing a usable interface to the user, in order to c
 * Allow inputs to be passed to the testing options.
 * Show the output of the test, which will perhaps be the corresponding test script or the results.
 
-The output of the tests is still to be decided.
-
+During the first iteration of the project, the presentation layer was developed as an Angular 6 web application. After finalizing this sprint,
 # Logic Layer
 For this layer we opted for a module-based approach. We don't know beforehand the exact specification for each testing module; because we are not sure what will be the required inputs and outputs, flexibility to add more modules is necessary. Each module will need to define the inputs it needs and the outputs it produces and pass them to the presentation layer. Each module will correspond to a different test type, which perhaps will also expose different submodules.
 
