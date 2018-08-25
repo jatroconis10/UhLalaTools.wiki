@@ -1,11 +1,15 @@
 # Summary
-As a rough draft, our tool will have a presentation layer and a logic layer behind it, that powers the different testing methods and types that the tool will support. The presentation layer will allow the user to control what tests to make, give the necessary inputs for such tests and receive a representation of the test or the report of its results. The logic layer will be the one to tell which inputs will be necessary and it will also process the requests.
+As a rough draft, our tool will have a presentation layer and a logic layer behind it, that powers the different testing methods and types that the tool will support. The presentation layer will allow the user to control what tests to make, give the necessary inputs for such tests and receive a representation of the test or the report of its results. The logic layer will be the one to tell which inputs will be necessary and it will also process the requests (run tests or generate scripts).
 
 # Quality Attributes
 Right now, the team will focus on few quality attributes, which will guide part of the design of the architecture. Those quality attributes are:
 * Modifiability: Given that the project will have to support different testing methods and type, and the fact that the time given to develop the tool is incredibly short, we will try to give priority to this quality attribute.
 * Interoperability: The developed software must be constructed in a way that facilitates its operation with a variety of tools in different technologies, given that it must work with both web and mobile applications.
 * Performance: Of all the different quality attributes related to the systems runtime capabilities, including scalability, flexibility, availability and such, performance is perhaps the most important one. We know that tests generation and execution can be a long and computing demanding process, so the system's performance will be of great importance.
+
+# Components View
+
+![arquitectura-pruebas automaticas](https://user-images.githubusercontent.com/20799451/44614751-9d20e080-a7ef-11e8-9198-22d1b05a804e.png)
 
 # Presentation Layer
 This layer is in charge of showing a usable interface to the user, in order to control which tests are being made and what information is passed to them. This means the main responsibilities of this layer are:
@@ -16,7 +20,10 @@ This layer is in charge of showing a usable interface to the user, in order to c
 
 During the first iteration of the project, the presentation layer was developed as an Angular 6 web application. After finalizing this sprint,
 # Logic Layer
-For this layer we opted for a module-based approach. We don't know beforehand the exact specification for each testing module; because we are not sure what will be the required inputs and outputs, flexibility to add more modules is necessary. Each module will need to define the inputs it needs and the outputs it produces and pass them to the presentation layer. Each module will correspond to a different test type, which perhaps will also expose different submodules.
+For this layer we opted for a module-based approach. We don't know beforehand the exact specification for each testing module; because we are not sure what will be the required inputs and outputs, flexibility to add more modules is necessary. Each module will need to define the inputs it needs and the outputs it produces and pass them to the presentation layer. Each module will correspond to a different test type, which perhaps will also expose different submodules. For now the existing modules are the following:
+
+* Application management
+* E2E testing
 
 # Technologies to be used
-For now, we have decided to use JavaScript for the presentation layer. This is because the team has experience using it (in particular, the framework Angular.io). The technologies for the logic layer are still to be decided, given that we need more information to take the decision of what sort of requirements this layer has.
+For now, we have decided to use JavaScript for the presentation layer. This is because the team has experience using it (in particular, the framework Angular.io). The technologies for the logic layer are still to be decided, given that we need more information to take the decision of what sort of requirements this layer has. For the logic layer, nodeJS was decided to be used. In order to keep the codebase unified in javascript and because the tools used for E2E tests were based on it too it made sense to take this decision. The logic layers persists in a MongoDB instance (for now local) which gives us flexibility to evolve the schemas as we keep adding components through the iterations.
