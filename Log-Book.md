@@ -30,4 +30,7 @@ There were doubts about what would be the output of our tool. We thought that we
 
 Consequently, we decided that for now the output of our tool would be a Webdriver.io script that the user can execute to get its own results.
 
-In order to get the services up, quickly we opted for using mongoose and mongoDB to hold the test information exposed in the API. This way we could easily access it for future use. The first module to be added was the e2e which essentially has methods to transform the test saved into an executable webdriver script. 
+In order to get the services up, quickly we opted for using mongoose and mongoDB to hold the test information exposed in the API. This way we could easily access it for future use. The first module to be added was the e2e which essentially has methods to transform the test saved into an executable webdriver script.
+
+# Week 3
+This week we defined more relevant elements of the architecture. Particulary, we defined that to model the different kinds of tests that would be created to an application in our tool we would follow the principle of composition over inheritance. This means that we would define a Test model, that initially has just an id, a reference to the application under test to which it belongs, a name and a description, and when we would like to create a more specialized kind of test, like E2E test we would use composition (a reference to a Test instead of inheriting from Test).
