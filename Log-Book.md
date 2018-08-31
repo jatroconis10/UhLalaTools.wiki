@@ -34,3 +34,5 @@ In order to get the services up, quickly we opted for using mongoose and mongoDB
 
 # Week 3
 This week we defined more relevant elements of the architecture. Particulary, we defined that to model the different kinds of tests that would be created to an application in our tool we would follow the principle of composition over inheritance. This means that we would define a Test model, that initially has just an id, a reference to the application under test to which it belongs, a name and a description, and when we would like to create a more specialized kind of test, like E2E test we would use composition (a reference to a Test instead of inheriting from Test).
+
+Unfortunately we believe that we are spending way too much time in making the web application attractive from an aesthethic view point, or at least making it more usable. We should sacrifice this time in order to make more functionalities.
