@@ -44,3 +44,4 @@ For the back-end the biggest challenge was integrating the test runners so they 
 # Week 4
 
 This week the random testing workshop was more straightforward than the previous ones. While some version issues were experienced, they were more easily solved. The biggest concern during this week was how we could effectively configure random testing parameters for our tool. This and how to run on emulators efficiently (during the workshop we realized emulators sometimes failed with issues not related to the app) have been the biggest questions we've had during the micro sprint.
+Considering the challenges related to the performance of the mobile emulators, we have decided to delay the implementation of this aspect in the project. We have thought of trying to use some sort of device farm; this would allow us to have actual devices which would avoid performance issues that we found related to the emulators.
