@@ -57,7 +57,7 @@ Our main concern with the testing process will be in finding defects rather than
 
 # Types of Testing 
 
-For both the Admin Client and the Blog, integration and system testing can be done. We can have a top down or feature based approach because the system is already available. For now we'll start with blackbox testing focusing on the features mentioned before (Headless and E2E are examples of blackbox testing). 
+For both the Admin Client and the Blog, integration and system testing can be done. We can have a top down or feature based approach because the system is already available. For now we'll start with blackbox testing focusing on the features mentioned before (Headless and E2E are examples of blackbox testing). Using tools of random testing we can now run multiple random tests in order to find out potential errors; we can run multiple of these and increase our chances of finding defects (which weren't found with the previous tests done). In this case we aren't targeting a single functionality, but general resilience.
 
 # Preliminary Testing Done
 
