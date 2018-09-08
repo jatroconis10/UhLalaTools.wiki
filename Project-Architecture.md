@@ -18,7 +18,17 @@ This layer is in charge of showing a usable interface to the user, in order to c
 * Allow inputs to be passed to the testing options.
 * Show the output of the test, which will perhaps be the corresponding test script or the results.
 
-During the first iteration of the project, the presentation layer was developed as an Angular 6 web application. After finalizing this sprint,
+This layer is developed with Angular. Currently, the presentation layer has the following components:
+* ApplicationComponent: This component renders the detail of an application, including all its different kinds of tests.
+* ApplicationsComponent: This component displays all applications registered on our tool, and gives the user the option to go to the detail of one application.
+* EndToEndTestComponent: This component shows the detail of an End to End test associated to one application.
+* EndToEndTestFormComponent: This component is the End to End test form. It was created as a different component to allow more complex form creation and validation without significally increasing the complexity of an existing component.
+
+It is worth nothing as well that the following providers (services) are available to all components in the front-end:
+* ApplicationService: This service acts as a bridge between the front-end and the back-end in all the API methods concerning the applications registered in our tool.
+* EndToEndTestService: This service acts as a bridge between the front-end and the back-end in all the API methods concerning the end to end tests registered in our tool.
+* ErrorHandlingService: This service provides error handling capabilities to the other services and components in the application.
+* MessageService: This service provides to the other services and components in the front-end the capability of rendering pretty messages using sweetalert2.
 # Logic Layer
 For this layer we opted for a module-based approach. We don't know beforehand the exact specification for each testing module; because we are not sure what will be the required inputs and outputs, flexibility to add more modules is necessary. Each module will need to define the inputs it needs and the outputs it produces and pass them to the presentation layer. Each module will correspond to a different test type, which perhaps will also expose different submodules. For now the existing modules are the following:
 
