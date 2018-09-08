@@ -44,4 +44,9 @@ For the back-end the biggest challenge was integrating the test runners so they 
 # Week 4
 
 This week the random testing workshop was more straightforward than the previous ones. While some version issues were experienced, they were more easily solved. The biggest concern during this week was how we could effectively configure random testing parameters for our tool. This and how to run on emulators efficiently (during the workshop we realized emulators sometimes failed with issues not related to the app) have been the biggest questions we've had during the micro sprint.
+
 Considering the challenges related to the performance of the mobile emulators, we have decided to delay the implementation of this aspect in the project. We have thought of trying to use some sort of device farm; this would allow us to have actual devices which would avoid performance issues that we found related to the emulators.
+
+During this week we also tried to implement some parts of our tool that we didn't have enough time to do during the first sprint. Specifically, we integrated the back end service that generates scripts for the End to End tests of an application, and the front end. We left in the app a way in which the user can download the test script from each e2e test.
+
+We also had some advances in the execution and reporting of e2e tests from the front-end, but we did not have enough time to finish this task.
