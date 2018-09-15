@@ -9,7 +9,7 @@ Right now, the team will focus on few quality attributes, which will guide part 
 
 # Components View
 
-![arquitectura-pruebas-automaticas](https://user-images.githubusercontent.com/20799451/45248237-2c3ff500-b2d4-11e8-9f43-365012dad75e.png)
+![arquitectura-pruebas-automaticas](https://user-images.githubusercontent.com/20799451/45580617-e1d0f200-b858-11e8-85ef-fd3a964f7761.png)
 
 # Presentation Layer
 This layer is in charge of showing a usable interface to the user, in order to control which tests are being made and what information is passed to them. This means the main responsibilities of this layer are:
@@ -35,9 +35,10 @@ For this layer we opted for a module-based approach. We don't know beforehand th
 * Application management: Performs the general management of the applications you want to test in your framework. You can create tests for each app
 * E2E testing: It allows to create and run E2E scripts in a simplified manner given a configuration. The report generated during the execution of the tests can also be retrieved. All E2E tests are owned by this module. 
 * Random: This module allows you to run random tests and get the seeds of the tests that were unsuccessful. The random tests are run based on a configuration given by the user, this way the user can run multiple tests repeatedly and obtain the generated seed so he can reproduce the steps and find the errors in the app.
+* BDD: This modules is responsible for defining bdd tests based on gherkins scenarios which builds upon a base of predefined steps with the option to translate these to condensed steps that are more meaningful for the business.
 
 # Device Manager
-This component will be responsible for managing mobile devices to provide users with a testing matrix for their apps. The details around this component aren't decided but it is possible it works using a device farm instead of launching emulators to avoid performance issues. Depending on the availability of devices or the costs of services like firebase the final decision will be made for the underlying implementation.
+This component will be responsible for managing mobile devices to provide users with a testing matrix for their apps. The details around this component aren't decided but it is possible it works using a device farm instead of launching emulators to avoid performance issues. Depending on the availability of devices or the costs of services like firebase the final decision will be made for the underlying implementation. As a temporary measure to begin setting up the service well use a machine with connected devices that can query them using them adb and give the options back to the user, through remote connections we can run the test in this machine (for now it can be our local machine or another one).
 
 # Technologies to be used
 For now, we have decided to use JavaScript for the presentation layer. This is because the team has experience using it (in particular, the framework Angular.io). The technologies for the logic layer are still to be decided, given that we need more information to take the decision of what sort of requirements this layer has. For the logic layer, nodeJS was decided to be used. In order to keep the codebase unified in javascript and because the tools used for E2E and random tests were based on it too it made sense to take this decision. The logic layers persists in a MongoDB instance (for now local) which gives us flexibility to evolve the schemas as we keep adding components through the iterations.
