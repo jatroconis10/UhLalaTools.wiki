@@ -50,3 +50,8 @@ Considering the challenges related to the performance of the mobile emulators, w
 During this week we also tried to implement some parts of our tool that we didn't have enough time to do during the first sprint. Specifically, we integrated the back end service that generates scripts for the End to End tests of an application, and the front end. We left in the app a way in which the user can download the test script from each e2e test.
 
 We also had some advances in the execution and reporting of e2e tests from the front-end, but we did not have enough time to finish this task.
+
+# Week 5
+The cucumber webdriver part of the workshop wasn't hard, but the calabash part had many issues. In particular related to the ruby gems versions and the fact that it wasn't compatible with some versions of android (found when trying to run on the emulator on android 8); this made us valuable time trying to figure out the errors because the logs weren't particularly usefull. Hopefully this makes our job easier when we implement the bdd part for mobile.
+
+We have a temporal solution for the "device farm", using devices connected and giving those options back to the user can help build a test matrix based on the test devices of the user. Until we can throw emulators and run the tests without performance issues. For BDD it was possible to use the emulator instead so this gives us hopes to find a better solution in the case of random testing.
