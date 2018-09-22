@@ -38,7 +38,14 @@ For this layer we opted for a module-based approach. We don't know beforehand th
 * BDD: This modules is responsible for defining bdd tests based on gherkins scenarios which builds upon a base of predefined steps with the option to translate these to condensed steps that are more meaningful for the business.
 
 # Device Manager
-This component will be responsible for managing mobile devices to provide users with a testing matrix for their apps. The details around this component aren't decided but it is possible it works using a device farm instead of launching emulators to avoid performance issues. Depending on the availability of devices or the costs of services like firebase the final decision will be made for the underlying implementation. As a temporary measure to begin setting up the service well use a machine with connected devices that can query them using them adb and give the options back to the user, through remote connections we can run the test in this machine (for now it can be our local machine or another one).
+This component serves as an abstarction layer over the emulator, sdkmanager and avdmanager tools provided by the android SDK. We managed to implement a more simple interface in order to launch different emulatorsbased on AVDs that the user could create from specific android APIs levels and device definitions. The main parts of the manager are the following:
+* SDK: This component is responsible of managing the installation and listing of the available android images. We are using the x86 version of them that include the google APIs (it was the common one that had more support).
+* AVD: This creates the avd to use with the emulator. You can get a list of available devices and also the existing avd definitions you can use.
+* Emulator: Runs and stops the emulators based on a specific AVD. For now only one can be launched at a time but we test sequentially so for now it doesn't affect us.
+* APKs : The apks need to be uploaded so tests can be run. This module handles the installed apks.
+* Test:
+    * Random: Runs monkey testing for a specific apk and package. You can also specify seed.
+    * BDD: Using calabash and uploading the test folder we can run the specified calabash tests on the running emulator.
 
 # Technologies to be used
 For now, we have decided to use JavaScript for the presentation layer. This is because the team has experience using it (in particular, the framework Angular.io). The technologies for the logic layer are still to be decided, given that we need more information to take the decision of what sort of requirements this layer has. For the logic layer, nodeJS was decided to be used. In order to keep the codebase unified in javascript and because the tools used for E2E and random tests were based on it too it made sense to take this decision. The logic layers persists in a MongoDB instance (for now local) which gives us flexibility to evolve the schemas as we keep adding components through the iterations.
