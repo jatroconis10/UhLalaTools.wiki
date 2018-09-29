@@ -32,7 +32,7 @@ It is worth nothing as well that the following providers (services) are availabl
 # Logic Layer
 For this layer we opted for a module-based approach. We don't know beforehand the exact specification for each testing module; because we are not sure what will be the required inputs and outputs, flexibility to add more modules is necessary. Each module will need to define the inputs it needs and the outputs it produces and pass them to the presentation layer. Each module will correspond to a different test type, which perhaps will also expose different submodules. For now the existing modules are the following:
 
-* Application management: Performs the general management of the applications you want to test in your framework. You can create tests for each app
+* Application management: Performs the general management of the applications you want to test in your framework. You can create tests for each app. Random data generation also belongs to the general services provided by this module. Schema definition for data to use in tests and the ability to save the data in persisting files are the main points of this feature. 
 * E2E testing: It allows to create and run E2E scripts in a simplified manner given a configuration. The report generated during the execution of the tests can also be retrieved. All E2E tests are owned by this module. 
 * Random: This module allows you to run random tests and get the seeds of the tests that were unsuccessful. The random tests are run based on a configuration given by the user, this way the user can run multiple tests repeatedly and obtain the generated seed so he can reproduce the steps and find the errors in the app.
 * BDD: This modules is responsible for defining bdd tests based on gherkins scenarios which builds upon a base of predefined steps with the option to translate these to condensed steps that are more meaningful for the business.
@@ -49,3 +49,7 @@ This component serves as an abstarction layer over the emulator, sdkmanager and 
 
 # Technologies to be used
 For now, we have decided to use JavaScript for the presentation layer. This is because the team has experience using it (in particular, the framework Angular.io). The technologies for the logic layer are still to be decided, given that we need more information to take the decision of what sort of requirements this layer has. For the logic layer, nodeJS was decided to be used. In order to keep the codebase unified in javascript and because the tools used for E2E and random tests were based on it too it made sense to take this decision. The logic layers persists in a MongoDB instance (for now local) which gives us flexibility to evolve the schemas as we keep adding components through the iterations.
+
+In order to support the device manager, we leverage the native command line tools offered by the android SDK. This allows to use existing device definitions and manage for the whole machine the android system versions. Since calabash only supports tests when only one device is connected we limited the amount of emulator running concurrently to one.
+
+To leverage existing APIs, we decided to use mockaroo to generate the random data. This tool integrates nicely with javascript and NodeJs (the main language we have used). 
