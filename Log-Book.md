@@ -69,3 +69,13 @@ Unfortunately we didn't manage to get the front-end to a state in which it can c
 # Week 7
 
 This week we used the workshop to familiarize ourselves with the random data generation for tests. Thanks to mockaroo npm module the data generation wasn't problematic, the biggest concern was how to wrap mockaroo into our project. During the investigation for the workshop we realized how flexible the data generation was and we managed to take advantage of that to generate requests to create specific data schemas that allow the users to create data pools for the entities they need.
+
+# Week 8
+
+During this week we explored how to integrate Dockers with our project. We considered using Dockers to try to isolate the environment in which the tests in our application were executed. This way we could ensure to the user that the environment for the tests was always the same, and to reduce the probability of having flaky tests.
+
+Our first approach to Dockers was the following:
+1. Create a Docker image with the correct node environment to run the tests.
+2. Install the required libraries.
+3. Copy the scripts of the tests to run inside the Docker in the container.
+4. Execute the tests that were inside the container.
