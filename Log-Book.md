@@ -79,3 +79,9 @@ Our first approach to Dockers was the following:
 2. Install the required libraries.
 3. Copy the scripts of the tests to run inside the Docker in the container.
 4. Execute the tests that were inside the container.
+
+We then realized that this approach was not a very appropriate one. This was because copying the exact test suite required for one application was not easily possible with just one Dockerfile. We also realized that an option was to make that the docker execution asked to a service for the tests that it needed to execute, executed them and then saved the results using a service as well.
+
+Given this new decision, we identified that each and every docker should know which suite of tests it would have to execute. This required passing arguments to the docker, and we decided to do it using the console environment variables at the moment of launching the docker.
+
+Also, analyzing the entities in the backend of our project, we identified that a new entity, between our Application entity and our Test entity would be beneficial, since before when we executed tests it was all the tests associated with an application. We thought that it would be better to group different tests, so we introduced a new entity called TestSuite, that groups a set of Tests belonging to one Application. 
