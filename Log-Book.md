@@ -72,7 +72,7 @@ This week we used the workshop to familiarize ourselves with the random data gen
 
 # Week 8
 
-During this week we explored how to integrate Dockers with our project. We considered using Dockers to try to isolate the environment in which the tests in our application were executed. This way we could ensure to the user that the environment for the tests was always the same, and to reduce the probability of having flaky tests.
+During this week we explored how to integrate Dockers with our project. We considered using Dockers to try to isolate the environment in which the tests in our application were executed. This way we could ensure to the user that the environment for the tests was always the same, and that way we would reduce the probability of having flaky tests.
 
 Our first approach to Dockers was the following:
 1. Create a Docker image with the correct node environment to run the tests.
@@ -80,7 +80,7 @@ Our first approach to Dockers was the following:
 3. Copy the scripts of the tests to run inside the Docker in the container.
 4. Execute the tests that were inside the container.
 
-We then realized that this approach was not a very appropriate one. This was because copying the exact test suite required for one application was not easily possible with just one Dockerfile. We also realized that an option was to make that the docker execution asked to a service for the tests that it needed to execute, executed them and then saved the results using a service as well.
+We then realized that this approach was not a very appropriate one, at least if we try to do it using the Dockerfile configuration. This was because copying the exact test suite required for one application was not easily possible with just one Dockerfile. We also realized that an option was to make that the docker execution asked to a service for the tests that it needed to execute, executed them and then saved the results using a service as well.
 
 Given this new decision, we identified that each and every docker should know which suite of tests it would have to execute. This required passing arguments to the docker, and we decided to do it using the console environment variables at the moment of launching the docker.
 
@@ -88,4 +88,4 @@ Also, analyzing the entities in the backend of our project, we identified that a
 
 Although we didn't finish the automatic creation of the dockers, the creation and execution of the tests, we had great advances in those tasks. First we configured AWS S3 to share files between the backend and each docker. This is because we will need to go to a folder in S3 containing the tests to execute, download them in the bucket and execute them. We are missing only the synchronization of this task to execute the tests.
 
-MDroidPlus was a powerful tool for the genreation of mutants, but it doesn't provide utilities for the test running. This created a lot of problems and, because of the lack of useful documentation by google, stopped us from creating a testing pipeline directly. Our initial approach was to use gradle to execute the tasks to create the APKs (normal and test) and then install them into the device and use the am instrumentator to run the tests. While we made some advances in this approach we still can't get a full test report on the created mutants and sometimes and it depends on the app if it works.
+MDroidPlus was a powerful tool for the generation of mutants, but it doesn't provide utilities for the test running. This created a lot of problems and, because of the lack of useful documentation by google, stopped us from creating a testing pipeline directly. Our initial approach was to use gradle to execute the tasks to create the APKs (normal and test) and then install them into the device and use the am instrumentator to run the tests. While we made some advances in this approach we still can't get a full test report on the created mutants and sometimes and it depends on the app if it works.
