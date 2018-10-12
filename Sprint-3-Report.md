@@ -89,7 +89,7 @@ The app main class is developed on kotlin, and it's target SDK version is 28, wh
 
 The details of the tool can be found in the [Project Architecture](https://github.com/jatroconis10/UhLalaTools/wiki/Project-Architecture)
 
-## Implemented Functionalities
+## Implemented Functionalities during Sprint
 
 * Dockerization of browsers
 * Integration with S3 to host source code and reports for web (Pending for mobile)
