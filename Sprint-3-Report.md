@@ -6,7 +6,7 @@ Ghost is an open source publishing platform that allows publishers to manage the
 
 The platform allows users to manage pages and posts (including content, styles through themes, and more) through an admin client which allows to immediately publish this changes on the publicly available site.
 
-### Architecture Overview
+### Architecture
 
 Ghost has a multi-tiered architecture. Everything is powered through a server which holds the application data and exposes a restful web API that uses JSON. The blog, posts and sites use server side rendering to serve the pages according to the installed theme. The admin client works as a separate ember.js application which connects to the API through HTTP. The following diagram shows a simple diagram of the architecture (Based on the one given by Ghost):
 
@@ -38,3 +38,49 @@ Ghost has a multi-tiered architecture. Everything is powered through a server wh
 ```
 
 The big box corresponds to ghost core, while the smaller one to the admin client. They work as separate apps, which run on the same server on development mode. The ghost api is composed on other submoules to provide the necessary functionality but everything is wrapped in the main server. The external users connect to the same server to access the blog and its posts.
+
+## GnuCash
+
+From the official GitHub repository of the [GnuCash Android](https://github.com/codinguser/gnucash-android) application, we can see that this software is described the following way:
+> GnuCash Android is a companion expense-tracker application for GnuCash (desktop) designed for Android. It allows you to record transactions on-the-go and later import the data into GnuCash for the desktop.
+Some of the, perhaps relevant, technical aspects of the application are the following:
+* It requires the following Android permissions:
+    * android.permission.VIBRATE: To let the device vibrate with notifications.
+    * android.permission.WAKE_LOCK.
+    * android.permission.RECEIVE_BOOT_COMPLETED: To schedule repeating transactions when device is rebooted.
+    * android.permission.INTERNET: To export and backup to 3rd party hosting services.
+    * android.permission.ACCESS_NETWORK_STATE: To check for connectivity.
+* It has 13 different Android activities.
+* It has 2 different Android services.
+* It has one Android provider.
+* Its minimum SDK version is 19, which corresponds to Android Kit-Kat.
+* Its target SDK version is 27, which corresponds to Android Oreo.
+* It has localization options for 35 different languages or regions, but not every string has its translation.
+* It uses SQLite as its main data storage option.
+
+### Architecture
+
+By meddling in the source code, apparently the codebase is divided by different modules by concern. The separation by concerns is as follows:
+* Database modules.
+* Modules to export information to different formats.
+* Modules to import information in different formats.
+* Data models.
+* Receivers.
+* Services.
+* User Interface controllers.
+* Utilities.
+
+Currently, the application apparently has tests to each one of its modules, but the coverage of these was not checked yet.
+
+Given the goal and functionality of this application, the context of its execution will likely be the following:
+* Used by people or organization that have to manage different currency accounts.
+* Used in both a connectivity limited and not limited environment.
+
+## Habitica
+
+Habitica is an open source habit building program, which encourages people to live their life as an rpg game. By winning or losing experience with every daily activity (habit) they perfom, the users can customized their avatar as they level up with each successfull activiy.
+
+### Architecture
+The app has an ApiService which gets, updates and posts all the information related to the user's account and the user's avatar. To do this the project uses Flowable Rx, that implements the Reactive-streams pattern for each service. Furthermore the app has a verifier to check if the user has purchased the app or if he is a free user.
+
+The app main class is developed on kotlin, and it's target SDK version is 28, which corresponds to Android Pie.
