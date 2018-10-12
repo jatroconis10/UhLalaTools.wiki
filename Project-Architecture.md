@@ -46,6 +46,7 @@ This component serves as an abstarction layer over the emulator, sdkmanager and 
 * Test:
     * Random: Runs monkey testing for a specific apk and package. You can also specify seed.
     * BDD: Using calabash and uploading the test folder we can run the specified calabash tests on the running emulator.
+    * Mutation: This module is responsible of generating the mutants and handling the execution of the tests.
 
 # Technologies to be used
 For now, we have decided to use JavaScript for the presentation layer. This is because the team has experience using it (in particular, the framework Angular.io). The technologies for the logic layer are still to be decided, given that we need more information to take the decision of what sort of requirements this layer has. For the logic layer, nodeJS was decided to be used. In order to keep the codebase unified in javascript and because the tools used for E2E and random tests were based on it too it made sense to take this decision. The logic layers persists in a MongoDB instance (for now local) which gives us flexibility to evolve the schemas as we keep adding components through the iterations.
