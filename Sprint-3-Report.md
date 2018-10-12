@@ -84,3 +84,15 @@ Habitica is an open source habit building program, which encourages people to li
 The app has an ApiService which gets, updates and posts all the information related to the user's account and the user's avatar. To do this the project uses Flowable Rx, that implements the Reactive-streams pattern for each service. Furthermore the app has a verifier to check if the user has purchased the app or if he is a free user.
 
 The app main class is developed on kotlin, and it's target SDK version is 28, which corresponds to Android Pie.
+
+# Tool Architecture
+
+The details of the tool can be found in the [Project Architecture](https://github.com/jatroconis10/UhLalaTools/wiki/Project-Architecture)
+
+## Implemented Functionalities
+
+* Dockerization of browsers
+* Integration with S3 to host source code and reports for web (Pending for mobile)
+* Data generation based on user schemas
+* Mutation testing web/mobile
+* Added an additional level of abstraction to separate express routing from device management (Mobile)
