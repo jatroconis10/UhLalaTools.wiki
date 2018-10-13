@@ -113,3 +113,7 @@ Given that this was the first time any member of the team tried to use Docker, t
 As a proof of concept, we tried to isolate the context execution of our E2E tests. To do this, we defined that when a user asked for the execution of his E2E tests, we would have to launch a new Docker that was responsible for this execution. The Docker needed the required libraries for a webdriver.io test execution, so we used the Node image for Docker and installed the required dependencies with npm. When the Docker was launched, it needed to know which application it would have to test, so in the launch we passed the application id to the Docker. After launched, the Docker would go to an Amazon S3 Bucket to download the tests to execute, and after copying the test it would have to execute the tests with webdriver.io and the corresponding configuration.
 
 The Docker would also be tasked with saving the report of the execution to the S3 Bucket, and it would have to report as well the execution to our API server so the corresponding entities would be updated with the execution.
+
+The following diagram represents the sequence of events and calls to a test execution requested by the user in our Docker architecture.
+
+![Sequence](https://i.imgur.com/LAy90Q5.png)
