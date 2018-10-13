@@ -46,11 +46,22 @@ This component serves as an abstarction layer over the emulator, sdkmanager and 
 * Test:
     * Random: Runs monkey testing for a specific apk and package. You can also specify seed.
     * BDD: Using calabash and uploading the test folder we can run the specified calabash tests on the running emulator.
-    * Mutation: This module is responsible of generating the mutants and handling the execution of the tests.
 
 # Technologies to be used
 For now, we have decided to use JavaScript for the presentation layer. This is because the team has experience using it (in particular, the framework Angular.io). The technologies for the logic layer are still to be decided, given that we need more information to take the decision of what sort of requirements this layer has. For the logic layer, nodeJS was decided to be used. In order to keep the codebase unified in javascript and because the tools used for E2E and random tests were based on it too it made sense to take this decision. The logic layers persists in a MongoDB instance (for now local) which gives us flexibility to evolve the schemas as we keep adding components through the iterations.
 
 In order to support the device manager, we leverage the native command line tools offered by the android SDK. This allows to use existing device definitions and manage for the whole machine the android system versions. Since calabash only supports tests when only one device is connected we limited the amount of emulator running concurrently to one.
 
-To leverage existing APIs, we decided to use mockaroo to generate the random data. This tool integrates nicely with javascript and NodeJs (the main language we have used). 
+To leverage existing APIs, we decided to use mockaroo to generate the random data. This tool integrates nicely with javascript and NodeJs (the main language we have used).
+
+# Backend API Design
+## Web Applications
+|Method|Path|Filters|Description|
+|------|----|-------|-----------|
+|GET|/applications|type|Gets all the applications registered|
+## E2E
+
+|Method|Path|Filters|Description|
+|------|----|-------|-----------|
+|GET|/e2e-tests||Gets all the E2E tests|
+|GET|/e2e-tests/:id|Get the E2E tests|
