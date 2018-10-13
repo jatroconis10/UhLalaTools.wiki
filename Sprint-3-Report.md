@@ -96,3 +96,12 @@ The details of the tool can be found in the [Project Architecture](https://githu
 * Data generation based on user schemas
 * Mutation testing web/mobile
 * Added an additional level of abstraction to separate express routing from device management (Mobile)
+
+# Test Strategy
+
+## GnuCash Android 
+
+Person wise we couldn't dedicate enough time to make exploratory tests and we had problems with the available computing power to fully test it with all generated mutants. This sprint we didn't use any additional infrastructure, which after the sprint we realize that it would have been useful to have  additional machines to run the tests. For future sprints we might need to depend on cloud infrastructure to effectively run tests. The fact that the workshop used this app helped us run tests while we were working on the other activities. This sprint the tests were focused on the mutation aspect.
+
+## Results
+We ran 20 mutants which is what we had time to run on our local machines but all of them were killed by the existing test suite. In the workshop we also ran the monkey on the mutated sources and we didn't manage to kill it, but because the monkey if failure oriented maybe the changes weren't enough to trigger a crash and the app had other safeguards in place. This would explain why some null intents weren't detected, the other explanation lies in the fact that the monkey didn't reach that point in the application (Maybe a ripper would have been enough to kill it)  
