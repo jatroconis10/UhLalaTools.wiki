@@ -97,3 +97,26 @@ MDroidPlus was a powerful tool for the generation of mutants, but it doesn't pro
 This sprint we managed to finish the integration of MDroidPLus with test running capabilities. We managed to use the existing avds to define a test matrix that generated the reports. One of the remaining challenges is the time it takes to execute the tests, while we offer the opportunity to check if the reports have been generated, if the process is still running it wouldn't be transparent to the user. While we managed to integrate with MDroidPlus we found out that we were generating the mutants incorrectly, we had to only mutate the sources folder not the project; this issue took us some time to figure out and we had to ideate a way to integrate in a programmatic the generated sources with a copy of the app to have a testing version to validate the mutants.
 
 The other other part of this sprint involved integration with S3 in order to reduce the strain that we are placing in the machine at least in space. With this integration we might end up migrating to use cloud infraestructure to have more processing power which might handle better the text execution, which, as we already mentioned, is quite expensive in resources memory wise. An improvement to be made would to use connected physical devices to avoid the use of emulators, this would give us an increased flexibility and allow the user to reduce memory consumption.
+
+# Week 11
+Given that during this week we could not find any published workshop, we just worked in our tool making some tweaks here and there. More specifically we did some work exploring the migration of the tool to TypeScript, with a more modular and refined structure. To do this, we took note of the feedback and the brainstorm performed during class the previous saturday.
+
+# Week 12
+This week we first worked following the Chaos Monkey workshop. We had some problems here and there, as we didn't get the same results as expected from the workshop's guide. Now, when it comes to the tool we tried to think about a way to incorporate Chaos Engineering in our tool. We concluded that we should create the possibility of configuring the Chaos Monkey for an application registered in our tool.
+
+Following our objective of incorporating chaos engineering, we introduced a new entity in our database called ChaosMonkeyConfiguration. The new entity had a relation to an existing application, since the ChaosMonkeyConfiguration belongs to an application. This entity had the configurations required to run the chaos monkeys. More specifically this entity had:
+* The AWS credentials for the chaos monkey.
+* The AWS region that the monkey would operate in.
+* The Auto Scaling Group that the monkey would operate in.
+
+With the new entity, we created a REST endpoint dedicated to the services associated with the new entity. The developed services were:
+
+|Method|Endpoint|Description|
+|------|--------|-----------|
+|GET|/chaosMonkey/|Gets all the chaos monkey configurations registered in our application|
+|GET|/chaosMonkey/:id|Gets the chaos monkey registered under the id given in the endpoint|
+|PATCH|/chaosMonkey/:id/run|Runs the chaos monkey, given the configuration registered under the id given in the endpoint|
+|POST|/chaosMonkey/|Creates a new chaos monkey configuration.|
+|DELETE|/chaosMonkey/:id|Deletes the chaos monkey registered under the id given in the endpoint|
+
+The service to run a chaos monkey deployed a Docker that contained the SimianArmy project of Netflix, using the configuration registered in the corresponding entity.
