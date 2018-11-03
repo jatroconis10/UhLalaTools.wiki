@@ -46,6 +46,9 @@ This component serves as an abstarction layer over the emulator, sdkmanager and 
 * Test:
     * Random: Runs monkey testing for a specific apk and package. You can also specify seed.
     * BDD: Using calabash and uploading the test folder we can run the specified calabash tests on the running emulator.
+    * Mutant. Generates mutant based on a specific set of source files (It can use sent sources or get them from a specified git repo url (public for now)).
+
+Both the mutant and bdd modules currently generate local reports which are exposed as a json object. Works still needs to be done on these to be more usefull for the devs. Monkey reports are pending but with the work done for BDD and Mutant it should be simple to add this one; the reporting generating is separated and each module can send a report in the format it consider more apt. 
 
 # Technologies to be used
 For now, we have decided to use JavaScript for the presentation layer. This is because the team has experience using it (in particular, the framework Angular.io). The technologies for the logic layer are still to be decided, given that we need more information to take the decision of what sort of requirements this layer has. For the logic layer, nodeJS was decided to be used. In order to keep the codebase unified in javascript and because the tools used for E2E and random tests were based on it too it made sense to take this decision. The logic layers persists in a MongoDB instance (for now local) which gives us flexibility to evolve the schemas as we keep adding components through the iterations.
