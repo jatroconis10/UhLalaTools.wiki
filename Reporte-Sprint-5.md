@@ -46,8 +46,8 @@ A continuación se presenta la lista de servicios expuestos en la aplicación:
 |GET|/bdd/:id|Obtiene la información de la prueba BDD cuyo id es dado por parámetro|
 |DELETE|/bdd/:id|Elimina la información de la prueba BDD cuyo id es dado por parámetro|
 |POST|/applications/:id/bdd|Crea un nuevo test BDD con la información dada en la petición para la aplicación cuyo id es dado por parámetro|
-|POST|/applications/:appId/bdd/generateScripts|Genera los scripts de test BDD|
-|POST|/applications/:appId/bdd/run||
+|POST|/applications/:appId/bdd/generateScripts|Genera los scripts de test BDD registrados para la aplicación cuyo id es dado por parámetro|
+|POST|/applications/:appId/bdd/run|Ejecuta los test BDD registrados para la aplicación cuyo id es dado por parámetro|
 
 
 
