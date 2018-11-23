@@ -52,3 +52,58 @@ A continuación se presenta la lista de servicios expuestos en la aplicación:
 
 
 Algunos de los servicios expuestos fueron modificados para hacer uso de TypeScript como (pseudo)lenguaje de programación. Esto se debe a que TypeScript resulta de suma utilidad para detectar errores y mejorar la mantenibilidad y modificabilidad del código.
+
+El device manager se realizó como una aplicacion aparte. Esto se debe a los altos requerimientos de memoria de ejecutar las pruebas móviles. Esto permite una mayor versatilidad del sistema y rompe un poco el monolito.
+
+## APK Manager
+|HTTP Method|Endpoint|Descripción|
+|-----------|--------|-----------|
+|POST|/apks/:appId/version/:version|Publica el apk de la app con id dado en la version especifica. El body tiene form data, con nombre apk|
+
+## Image Manager
+|HTTP Method|Endpoint|Descripción|
+|-----------|--------|-----------|
+|GET|/images|Obtiene todas las imagenes disponibles para usar en AVDs en el sistema|
+|POST|/images/:APILevel|Descarga la imágen con API level dado|
+
+## AVD Manager
+
+|HTTP Method|Endpoint|Descripción|
+|-----------|--------|-----------|
+|GET|/avds/devices|Obtiene todos los dispositivos definidos en el archivo devices.xml |
+|GET|/avds|Obtiene todos los AVDs definidos en el manager|
+|POST|/avds|Crea un AVD en el manager para su futuro uso. Los parametros son los siguientes: {"name":"1080x1920","level":"25","device":"1080x1920"}|
+
+## Emulator Manager
+|HTTP Method|Endpoint|Descripción|
+|-----------|--------|-----------|
+|POST|/emulators/run|Starts an emulator defined in the body of the request: {"avd":"API_Test"}|
+|POST|/emulators/stop|Stops the emulator defined in the body of the request: {"avd":"API_Test"}|
+
+## Tests
+### BDD
+|HTTP Method|Endpoint|Descripción|
+|-----------|--------|-----------|
+|POST|/tests/bdd/:appId/version/:version|Publica los tests de la app con id dado en la version especifica. El body tiene form data, con nombre apk|
+|POST|/tests/bdd/:appId/version/:version/run|Corre las pruebas de la app con id dado y version especifica. El body tiene los avds sobre los que se quieren correr las pruebas: {"avds": ["avd1", "avd2"]}|
+|GET|/tests/bdd/:appId/run|Indica si las pruebas para app con id dado estan corriendo|
+|GET|/tests/bdd/1/version/1/reports|Obtiene todos los reportes generados para app con id y version dada|
+|GET|/tests/bdd/:appId/version/:version/reports/:reportTimeStamp|Obtiene el reporte con ID dado, para la app con id y version espicificado|
+
+### Mutant
+|HTTP Method|Endpoint|Descripción|
+|-----------|--------|-----------|
+|POST|/tests/mutation/:appId/version/:version|Allows to publish the sources for an app accepts zip with the sources in the body to use instead of a zip. The form parameter is app|
+|POST|/tests/mutation/:appId/version/:version/mutate|Generates the mutants for a specific app. In the body you specify the package name: {"package":"org.example.package"}|
+|POST|/tests/mutation/:appId/version/:version/run| Runs the apps tests with the existing generated mutants for the specified AVDs: {"avds": ["Nexus_25"]}|
+|GET|/tests/mutation/:appId/version/:version/mutants|Gets all the generated mutant sources for the specific app with given id and version|
+|GET|/tests/mutation/:appId/version/:version/mutants/:mutantName|Gets the specific mutant with given name for the specific app with given id and version|
+|GET|/tests/mutant/:appId/version/:version/reports|Obtiene todos los reportes generados para app con id y version dada|
+|GET|/tests/mutant/:appId/version/:version/reports/:reportTimeStamp|Obtiene el reporte con ID dado, para la app con id y version espicificado|
+
+### Random
+|HTTP Method|Endpoint|Descripción|
+|-----------|--------|-----------|
+|POST|/tests/random/:appId/version/:version/run| Runs the android monkey for the specified AVDs with the given parameters: {"package":"org.gnucash.android","events":5000,"executions": 10,"avds":["Nexus_25", "API_Test"]}|
+|GET|/tests/random/:appId/version/:version/reports|Obtiene todos los reportes generados para app con id y version dada|
+|GET|/tests/random/:appId/version/:version/reports/:reportTimeStamp|Obtiene el reporte con ID dado, para la app con id y version espicificado|
