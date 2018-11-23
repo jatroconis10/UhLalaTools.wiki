@@ -14,3 +14,28 @@ Con el objetivo de cumplir con los atributos de calidad mencionados, tomamos las
 Esta arquitectura no tuvo grandes cambios durante el desarrollo del proyecto, hasta llegar al sprint #5, durante el cual decidimos pulir al máximo las funcionalidades existentes en nuestra aplicación. Para este fin decidimos llevar acabo una renovación de los modelos de datos y servicios más antiguos de nuestra aplicación de forma tal que se siguieran los guidelines definidos en clase.
 
 Tras esta renovación, el modelo de datos quedó definido de la siguiente forma:
+
+![Modelo](https://i.imgur.com/GAR432R.png)
+
+Junto con la redefinición del modelo de datos de la aplicación, se realizó una redefinición de varios de los servicios expuestos en el API Rest. En general para los recursos de la aplicación se tomó la decisión de omitir operaciones de actualización y borrado, para reducir la complejidad de las mismos, ocasionada por las operaciones que se necesitan para mantener la consistencia de los datos y entidades.
+
+OJO: Incluir tabla  de servicios. 
+A continuación se presenta la lista de servicios expuestos en la aplicación:
+
+|HTTP Method|Endpoint|Descripción|
+|-----------|--------|-----------|
+|GET|/applications|Obtiene todas las aplicaciones registradas en el sistema|
+|GET|/applications/:id|Obtiene la información detallada de la aplicación identificada por el id dado|
+|GET|/applications/:id/web-application|Obtiene la aplicación web definida para la aplicación identificada por el id dado|
+|POST|/applications|Crea una nueva aplicación con la información dada en la petición|
+|GET|/web-applications|Obtiene la lista de aplicaciones web registradas en el sistema|
+|GET|/web-applications/:id|Obtiene la aplicación web identificada por el id dado|
+|POST|/web-applications|Crea una nueva aplicación web con la información dada en la petición|
+|PATCH|/web-applications/:id/e2e-tests/generate-scripts|Genera los scripts de pruebas de todas las pruebas E2E de la aplicación web identificada por el id dado|
+|PATCH|/web-applications/:id/e2e-tests/execute-scripts|Ejecuta todas las pruebas E2E definidas para la aplicación web identificada por el id dado|
+|GET|/web-applications/:id/e2e-tests/reports|Obtiene el reporte de la ejecución de las pruebas E2E definidas para la aplicación web identificada por el id dado|
+|GET|/e2e-tests|Obtiene la lista de pruebas E2E registradas en el sistema|
+|GET|/e2e-tests/:id|Obtiene la prueba E2E identificada por el id dado|
+|POST|/e2e-tests|Registra una nueva prueba E2E con la información dada en la petición|
+
+Algunos de los servicios expuestos fueron modificados para hacer uso de TypeScript como (pseudo)lenguaje de programación. Esto se debe a que TypeScript resulta de suma utilidad para detectar errores y mejorar la mantenibilidad y modificabilidad del código.
