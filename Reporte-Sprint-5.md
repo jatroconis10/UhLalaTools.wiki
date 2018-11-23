@@ -37,5 +37,12 @@ A continuación se presenta la lista de servicios expuestos en la aplicación:
 |GET|/e2e-tests|Obtiene la lista de pruebas E2E registradas en el sistema|
 |GET|/e2e-tests/:id|Obtiene la prueba E2E identificada por el id dado|
 |POST|/e2e-tests|Registra una nueva prueba E2E con la información dada en la petición|
+|GET|/random-tests|Obtiene todas las pruebas random registradas en el sistema|
+|GET|/random-tests/by-web-application/:id|Obtiene el random test definido para la aplicación web cuyo id es dado|
+|GET|/random-tests/:id|Obtiene el random test identificado por el id dado|
+|GET|/random-tests/:id/errors|Obtiene los errores asociados a la ejecución del random test cuyo id es dado por parámetro|
+|PATCH|/random-tests/:id/generate-script|Genera el script del random test cuyo id es dado por parámetro|
+|PATCH|/random-tests/:id/execute|Ejecuta el random test cuyo id des dado por parámetro|
+|POST|/random-tests|Crea un nuevo random test con la información dada en la petición|
 
 Algunos de los servicios expuestos fueron modificados para hacer uso de TypeScript como (pseudo)lenguaje de programación. Esto se debe a que TypeScript resulta de suma utilidad para detectar errores y mejorar la mantenibilidad y modificabilidad del código.
