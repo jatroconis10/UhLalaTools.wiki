@@ -19,7 +19,6 @@ Tras esta renovación, el modelo de datos quedó definido de la siguiente forma:
 
 Junto con la redefinición del modelo de datos de la aplicación, se realizó una redefinición de varios de los servicios expuestos en el API Rest. En general para los recursos de la aplicación se tomó la decisión de omitir operaciones de actualización y borrado, para reducir la complejidad de las mismos, ocasionada por las operaciones que se necesitan para mantener la consistencia de los datos y entidades.
 
-OJO: Incluir tabla  de servicios. 
 A continuación se presenta la lista de servicios expuestos en la aplicación:
 
 |HTTP Method|Endpoint|Descripción|
