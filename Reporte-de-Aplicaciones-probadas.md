@@ -4,19 +4,19 @@ Ghost en una plataforma open source para realizar publicaciones. Esta permita a 
 La plataforma permite a los usuarios manejar páginas y posts (incluyendo contenido, estilos mediante temas y más) mediante un cliente administrador que permite publicar estos cambios en su sitio público.
 
 ## Tipos de pruebas realizados: 
-•	E2E
-•	BDT
-•	Random testing 
-•	Mutation testing
+* E2E
+* BDT
+* Random testing 
+* Mutation testing
 
 ## Features probados:
-•	Log in
-o	Exitoso
-o	Fallido
-•	Crear un post como borrador
-•	Publicar un post
-•	Editar el contenido de un post
-•	Cambiar el estado de un post de público a borrador
+* Log in
+  * Exitoso
+  * Fallido
+* Crear un post como borrador
+* Publicar un post
+* Editar el contenido de un post
+* Cambiar el estado de un post de público a borrador
 
 ## Resultados:
 Realizando las pruebas exploratorias sobre los features mencionados no se encontró ninguna irregularidad en el funcionamiento de estos.
