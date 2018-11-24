@@ -37,10 +37,14 @@ A continuación se presenta la lista de servicios expuestos en la aplicación:
 |PATCH|/web-applications/:id/e2e-tests/execute-scripts|Ejecuta todas las pruebas E2E definidas para la aplicación web identificada por el id dado|
 |GET|/web-applications/:id/e2e-tests/reports|Obtiene el reporte de la ejecución de las pruebas E2E definidas para la aplicación web identificada por el id dado|
 ## Pruebas E2E
+|HTTP Method|Endpoint|Descripción|
+|-----------|--------|-----------|
 |GET|/e2e-tests|Obtiene la lista de pruebas E2E registradas en el sistema|
 |GET|/e2e-tests/:id|Obtiene la prueba E2E identificada por el id dado|
 |POST|/e2e-tests|Registra una nueva prueba E2E con la información dada en la petición|
 ## Random tests
+|HTTP Method|Endpoint|Descripción|
+|-----------|--------|-----------|
 |GET|/random-tests|Obtiene todas las pruebas random registradas en el sistema|
 |GET|/random-tests/by-web-application/:id|Obtiene el random test definido para la aplicación web cuyo id es dado|
 |GET|/random-tests/:id|Obtiene el random test identificado por el id dado|
@@ -49,13 +53,21 @@ A continuación se presenta la lista de servicios expuestos en la aplicación:
 |PATCH|/random-tests/:id/execute|Ejecuta el random test cuyo id es dado por parámetro|
 |POST|/random-tests|Crea un nuevo random test con la información dada en la petición|
 ## BDD
+|HTTP Method|Endpoint|Descripción|
+|-----------|--------|-----------|
 |GET|/bdd/:id|Obtiene la información de la prueba BDD cuyo id es dado por parámetro|
 |DELETE|/bdd/:id|Elimina la información de la prueba BDD cuyo id es dado por parámetro|
 |POST|/applications/:id/bdd|Crea un nuevo test BDD con la información dada en la petición para la aplicación cuyo id es dado por parámetro|
 |POST|/applications/:appId/bdd/generateScripts|Genera los scripts de test BDD registrados para la aplicación cuyo id es dado por parámetro|
 |POST|/applications/:appId/bdd/run|Ejecuta los test BDD registrados para la aplicación cuyo id es dado por parámetro|
 ## Chaos monkeys
-
+|HTTP Method|Endpoint|Descripción|
+|-----------|--------|-----------|
+|GET|/chaosMonkeys|Obtiene la lista de todas las configuraciones de chaos monkeys registradas en la aplicación|
+|GET|/chaosMonkeys/:id|Obtiene el detalle de la configuración de chaos monkey cuyo id es dado por parámetro|
+|PATCH|/chaosMonkeys/:id/run|Inicia la ejecución del chaos monkey cuyo id es dado por parámetro|
+|POST|/chaosMonkeys|Crea un nuevo chaos monkey con la información que es dada en el request|
+|DELETE|/chaosMonkeys/:id|Elimina el chaos monkey cuyo id es dado por parámetro|
 
 Algunos de los servicios expuestos fueron modificados para hacer uso de TypeScript como (pseudo)lenguaje de programación. Esto se debe a que TypeScript resulta de suma utilidad para detectar errores y mejorar la mantenibilidad y modificabilidad del código.
 
